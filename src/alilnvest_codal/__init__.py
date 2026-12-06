@@ -167,6 +167,10 @@ from .codal import Codal
 from .health import health_check
 from .automation import CodalRun, CodalBot, OperationResult, fetch_since
 from .store import SQLiteStore, StoredDatasource
+from .monthly import (
+    list_monthly_letters, find_monthly_letter, latest_monthly_letter,
+    get_monthly_activity, get_monthly_production_sales, get_monthly_materials,
+)
 
 # New names are aliases at the package boundary; the legacy names above retain
 # their richer optional arguments and historical report types.
@@ -175,6 +179,8 @@ __all__ += [
     "CodalHTTPClient", "CodalNetworkError", "CodalNotFoundError", "CodalParsingError",
     "async_income_statement", "async_balance_sheet", "modern_income_statement", "modern_balance_sheet", "Codal", "health_check", "CodalRun", "CodalBot", "OperationResult", "fetch_since",
     "SQLiteStore", "StoredDatasource",
+    "list_monthly_letters", "find_monthly_letter", "latest_monthly_letter",
+    "get_monthly_activity", "get_monthly_production_sales", "get_monthly_materials",
 ]
 # The stable 1.0 API must win at the package boundary.  The underlying legacy
 # implementation is still available as reports.income_statement and retains

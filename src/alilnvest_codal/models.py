@@ -149,6 +149,46 @@ class FinancialReport:
     sheet_title: str | None = None
     sheet_alias: str | None = None
 
+    @property
+    def period_end(self) -> str | None:
+        """Compatibility alias for ``period_end_to_date``."""
+        return self.period_end_to_date
+
+    @property
+    def unit_note(self) -> str | None:
+        """Unit annotation when Codal includes one in the raw datasource."""
+        from .utils import get_ci
+
+        return get_ci(self.raw, "unitNote", "unit_note", "unitDescription", "unitTitle")
+
+    @property
+    def tables(self) -> dict[str, Any]:
+        """DataFrames for datasource tables, keyed by their available titles.
+
+        This additive convenience property is especially useful for monthly
+        disclosures; the existing consolidated ``row_code_df`` remains intact.
+        """
+        from .frames import cells_to_dataframe
+        from .utils import get_ci
+
+        result: dict[str, Any] = {}
+        counts: dict[str, int] = {}
+        for sheet in get_ci(self.raw, "sheets") or []:
+            sheet_name = (get_ci(sheet, "title_Fa") or get_ci(sheet, "title")
+                          or get_ci(sheet, "aliasName") or "جدول")
+            for table in get_ci(sheet, "tables") or []:
+                cells = get_ci(table, "cells") or []
+                if not cells:
+                    continue
+                frame = cells_to_dataframe(cells)
+                if frame.empty:
+                    continue
+                base_name = str(get_ci(table, "title") or get_ci(table, "title_Fa") or sheet_name)
+                counts[base_name] = counts.get(base_name, 0) + 1
+                name = base_name if counts[base_name] == 1 else f"{base_name} ({counts[base_name]})"
+                result[name] = frame
+        return result
+
     def to_json(self, path: str, **kwargs: Any) -> None:
         from .analytics import dataframe_to_json
 

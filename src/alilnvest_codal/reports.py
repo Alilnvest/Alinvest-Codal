@@ -171,6 +171,79 @@ def _fallback_reason(ds: Any, sheet_id: str, cells: list[dict]) -> str | None:
         return "متنِ صفحه شبیهِ صورتِ سود و زیان است (aliasName در پاسخ نبود)"
     return None
 
+
+def _kind_from_label(label: Any) -> str | None:
+    """Infer one of the public statement kinds from a Codal alias/title."""
+    text = normalize_fa(str(label or "")).lower().replace(" ", "")
+    if "changesinpropertyrights" in text or "حقوقمالکانه" in text:
+        return "equity"
+    if "comprehensiveincomestatement" in text or "سودوزیانجامع" in text:
+        return "comprehensive"
+    if "income" in text or "سودوزیان" in text:
+        return "income"
+    if "balance" in text or "ترازنامه" in text or "صورتوضعیتمالی" in text:
+        return "balance"
+    if "cashflow" in text or ("جریان" in text and "نقد" in text):
+        return "cashflow"
+    return None
+
+
+_STATEMENT_KIND_BY_SHEET_ID = {
+    SHEET_ID_INCOME_STATEMENT_STANDALONE: "income",
+    SHEET_ID_INCOME_STATEMENT_CONSOLIDATED: "income",
+    SHEET_ID_BALANCE_SHEET_STANDALONE: "balance",
+    SHEET_ID_BALANCE_SHEET_CONSOLIDATED: "balance",
+    SHEET_ID_CASH_FLOW_STATEMENT_STANDALONE: "cashflow",
+    SHEET_ID_CASH_FLOW_STATEMENT_CONSOLIDATED: "cashflow",
+    SHEET_ID_EQUITY_CHANGES_STATEMENT_STANDALONE: "equity",
+    SHEET_ID_EQUITY_CHANGES_STATEMENT_CONSOLIDATED: "equity",
+    SHEET_ID_COMPREHENSIVE_INCOME_STATEMENT_STANDALONE: "comprehensive",
+    SHEET_ID_COMPREHENSIVE_INCOME_STATEMENT_CONSOLIDATED: "comprehensive",
+}
+
+
+def _infer_statement_kind(ds: Any, sheet_id: str | None, letter_title: str | None = None) -> str | None:
+    """Prefer datasource alias, then known sheet id, then datasource title."""
+    sheets = get_ci(ds, "sheets") or []
+    aliases = [get_ci(sheet, "aliasName") for sheet in sheets]
+    for alias in aliases:
+        kind = _kind_from_label(alias)
+        if kind:
+            return kind
+    if sheet_id is not None:
+        kind = _STATEMENT_KIND_BY_SHEET_ID.get(str(sheet_id))
+        if kind:
+            return kind
+    for sheet in sheets:
+        kind = _kind_from_label(get_ci(sheet, "title_Fa") or get_ci(sheet, "title"))
+        if kind:
+            return kind
+    return _kind_from_label(letter_title)
+
+
+def _primary_sheet_metadata(ds: Any) -> tuple[str | None, str | None]:
+    sheets = get_ci(ds, "sheets") or []
+    if not sheets:
+        return None, None
+    sheet = sheets[0]
+    alias = get_ci(sheet, "aliasName")
+    title = get_ci(sheet, "title_Fa") or get_ci(sheet, "title")
+    return (str(alias) if alias is not None else None, str(title) if title is not None else None)
+
+
+def _validate_statement_kind(
+    ds: Any, sheet_id: str | None, expected: str | None, letter: Any,
+) -> str | None:
+    actual = _infer_statement_kind(ds, sheet_id, letter.title)
+    if expected and actual and actual != expected:
+        raise DataSourceError(
+            f"نوع شیت با درخواست همخوان نیست (TracingNo={letter.tracing_no}، "
+            f"sheet_id={sheet_id}): انتظار {expected} بود، اما {actual} برگشت.",
+            tracing_no=letter.tracing_no,
+            url=letter.url,
+        )
+    return actual or expected
+
 # پرست‌ستِ همه‌ی صورت‌هایِ اصلیِ row_code -- برایِ fetch_company_snapshot(sheet_ids="full").
 # هر سه‌تایِ سودوزیان/ترازنامه/جریانِ نقد selectorن (نه رشته‌ی ثابت) -- خودکار
 # بینِ تلفیقی/غیرتلفیقی بر اساسِ عنوانِ letter انتخاب می‌کنن.
@@ -226,6 +299,7 @@ def fetch_financial_reports(
     symbol: str,
     *,
     sheet_id: str | Callable[[str], str],
+    statement_kind: str | None = None,
     from_date: str | None = None,
     to_date: str | None = None,
     audited: bool | None = None,
@@ -260,6 +334,7 @@ def fetch_financial_reports(
         return fetch_financial_reports_parallel(
             symbol,
             sheet_id=sheet_id,
+            statement_kind=statement_kind,
             from_date=from_date,
             to_date=to_date,
             audited=audited,
@@ -273,6 +348,7 @@ def fetch_financial_reports(
         )
 
     reports: list[FinancialReport] = []
+    kind_mismatches: list[DataSourceError] = []
     progress_callback = make_progress(progress, label=f"گزارش {symbol}")
     local_skipped: list[dict[str, Any]] = []
     order = -1  # جایگاهِ اطلاعیه بینِ اطلاعیه‌های صورتِ مالیِ همین جست‌وجو (۰ = جدیدترین)
@@ -354,6 +430,14 @@ def fetch_financial_reports(
 
         cells = _extract_all_cells(ds)
 
+        try:
+            actual_statement_kind = _validate_statement_kind(ds, resolved_sheet_id, statement_kind, letter)
+        except DataSourceError as exc:
+            logger.warning("شیتِ گزارش با نوعِ درخواستی جور نیست؛ رد شد (TracingNo=%s): %s", letter.tracing_no, exc)
+            kind_mismatches.append(exc)
+            _skip(letter, "rejected", str(exc))
+            continue
+
         # گاردِ ضدِ fallbackِ بی‌سروصدا -- همون منطقی که قبلاً فقط تویِ
         # fetch_structured_sheet/auditor_opinion_text بود، اینجا هم لازمه؛
         # این دقیقاً همون باگی بود که cash_flow_statement رو خراب کرده بود.
@@ -370,6 +454,7 @@ def fetch_financial_reports(
                 continue
 
         row_df = cells_to_dataframe(cells)
+        sheet_alias, sheet_title = _primary_sheet_metadata(ds)
 
         reports.append(
             FinancialReport(
@@ -385,6 +470,10 @@ def fetch_financial_reports(
                 year_end_to_date=get_ci(ds, "yearEndToDate"),
                 row_code_df=row_df,
                 raw=ds,
+                statement_kind=actual_statement_kind,
+                sheet_id=str(resolved_sheet_id),
+                sheet_title=sheet_title,
+                sheet_alias=sheet_alias,
             )
         )
         if len(reports) == 1:
@@ -402,6 +491,8 @@ def fetch_financial_reports(
                     done=True,
                 )
             )
+    if not reports and kind_mismatches:
+        raise kind_mismatches[0]
     return reports
 
 
@@ -409,6 +500,7 @@ def fetch_financial_reports_parallel(
     symbol: str,
     *,
     sheet_id: str | Callable[[str], str],
+    statement_kind: str | None = None,
     from_date: str | None = None,
     to_date: str | None = None,
     audited: bool | None = None,
@@ -442,6 +534,7 @@ def fetch_financial_reports_parallel(
     ]
 
     local_skipped: list[dict[str, Any]] = []
+    kind_mismatches: list[DataSourceError] = []
 
     def _skip(index: int, letter: Any, reason: str, detail: str) -> None:
         entry = {"tracing_no": letter.tracing_no, "title": letter.title or "",
@@ -470,12 +563,20 @@ def fetch_financial_reports_parallel(
             _skip(index, letter, "network", str(exc))
             return None
         cells = _extract_all_cells(ds)
+        try:
+            actual_statement_kind = _validate_statement_kind(ds, resolved, statement_kind, letter)
+        except DataSourceError as exc:
+            kind_mismatches.append(exc)
+            _skip(index, letter, "rejected", str(exc))
+            logger.warning("شیتِ گزارش با نوعِ درخواستی جور نیست؛ رد شد (TracingNo=%s): %s", letter.tracing_no, exc)
+            return None
         if resolved not in _INCOME_STATEMENT_SHEET_IDS:
             reason = _fallback_reason(ds, resolved, cells)
             if reason:
                 logger.warning("رد شد (TracingNo=%s، sheet_id=%s): %s", letter.tracing_no, resolved, reason)
                 _skip(index, letter, "rejected", reason)
                 return None
+        sheet_alias, sheet_title = _primary_sheet_metadata(ds)
         return FinancialReport(
             tracing_no=letter.tracing_no,
             symbol=letter.symbol,
@@ -489,6 +590,10 @@ def fetch_financial_reports_parallel(
             year_end_to_date=get_ci(ds, "yearEndToDate"),
             row_code_df=cells_to_dataframe(cells),
             raw=ds,
+            statement_kind=actual_statement_kind,
+            sheet_id=str(resolved),
+            sheet_title=sheet_title,
+            sheet_alias=sheet_alias,
         )
 
     results: dict[int, FinancialReport] = {}
@@ -502,6 +607,8 @@ def fetch_financial_reports_parallel(
     if rate_limited:
         raise rate_limited[0]  # کدال محدودیتِ نرخ داده؛ ادامه دادن فقط بلاک را طولانی‌تر می‌کند
     ordered = [results[index] for index in sorted(results)]
+    if not ordered and kind_mismatches:
+        raise kind_mismatches[0]
     if results:
         first = min(results)
         _warn_newer_skipped(symbol, sorted((e for e in local_skipped if e["order"] < first),
@@ -518,7 +625,7 @@ def income_statement(symbol: str, **kwargs: Any) -> list[FinancialReport]:
     ⚠️ این یعنی خروجیِ این تابع برایِ letterهایِ تلفیقی از نسخه‌ی ۰.۸.۶ به
     بعد عوض شده (تصمیمِ آگاهانه، نه باگِ جدید).
     """
-    return fetch_financial_reports(symbol, sheet_id=_income_statement_sheet_id, **kwargs)
+    return fetch_financial_reports(symbol, sheet_id=_income_statement_sheet_id, statement_kind="income", **kwargs)
 
 
 def balance_sheet(symbol: str, **kwargs: Any) -> list[FinancialReport]:
@@ -527,7 +634,7 @@ def balance_sheet(symbol: str, **kwargs: Any) -> list[FinancialReport]:
     (sheet_id=0) بر اساسِ عنوانِ letter انتخاب می‌کنه. همون توضیحِ
     income_statement اینجا هم صدق می‌کنه.
     """
-    return fetch_financial_reports(symbol, sheet_id=_balance_sheet_sheet_id, **kwargs)
+    return fetch_financial_reports(symbol, sheet_id=_balance_sheet_sheet_id, statement_kind="balance", **kwargs)
 
 
 def cash_flow_statement(symbol: str, **kwargs: Any) -> list[FinancialReport]:
@@ -538,17 +645,21 @@ def cash_flow_statement(symbol: str, **kwargs: Any) -> list[FinancialReport]:
     هر دو sheet_id با title_Fa/aliasNameِ خودِ کدال (diagnose_cash_flow_sheets.py)
     و probe_sheet_ids.py رویِ چند letterِ مستقلِ فملی تأیید شدن.
     """
-    return fetch_financial_reports(symbol, sheet_id=_cash_flow_sheet_id, **kwargs)
+    return fetch_financial_reports(symbol, sheet_id=_cash_flow_sheet_id, statement_kind="cashflow", **kwargs)
 
 
 def equity_changes_statement(symbol: str, **kwargs: Any) -> list[FinancialReport]:
     """صورت تغییرات حقوق مالکانه با انتخاب خودکار تلفیقی/غیرتلفیقی."""
-    return fetch_financial_reports(symbol, sheet_id=_equity_changes_sheet_id, **kwargs)
+    return fetch_financial_reports(
+        symbol, sheet_id=_equity_changes_sheet_id, statement_kind="equity", **kwargs
+    )
 
 
 def comprehensive_income_statement(symbol: str, **kwargs: Any) -> list[FinancialReport]:
     """صورت سود و زیان جامع با انتخاب خودکار تلفیقی/غیرتلفیقی."""
-    return fetch_financial_reports(symbol, sheet_id=_comprehensive_income_sheet_id, **kwargs)
+    return fetch_financial_reports(
+        symbol, sheet_id=_comprehensive_income_sheet_id, statement_kind="comprehensive", **kwargs
+    )
 
 
 def fetch_structured_sheet(
