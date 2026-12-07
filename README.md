@@ -1,334 +1,349 @@
 # Alilnvest-Codal
 
 <p align="center">
-  <strong>کتابخانه پایتون برای دریافت و پردازش اطلاعات کدال ایران</strong>
+  <strong>کتابخانهٔ پایتون برای جست‌وجو، دریافت و پردازش اطلاعیه‌ها و گزارش‌های کدال ایران</strong>
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/Alilnvest-Codal/">
-    <img src="https://img.shields.io/pypi/v/Alilnvest-Codal?label=PyPI&color=blue" alt="PyPI Version">
-  </a>
-  <a href="https://pypi.org/project/Alilnvest-Codal/">
-    <img src="https://img.shields.io/pypi/pyversions/Alilnvest-Codal" alt="Python Versions">
-  </a>
-  <a href="https://github.com/Alilnvest/Alilnvest-Codal">
-    <img src="https://img.shields.io/badge/GitHub-Repository-black?logo=github" alt="GitHub Repository">
-  </a>
-  <img src="https://img.shields.io/badge/Version-1.9.0-green" alt="Version 1.9.0">
-  <img src="https://img.shields.io/badge/Market-Iranian%20Capital%20Market-green" alt="Iranian Capital Market">
-  <img src="https://img.shields.io/badge/Data-Codal-orange" alt="Codal">
-  <img src="https://img.shields.io/badge/License-MIT-lightgrey" alt="MIT License">
+  <a href="https://pypi.org/project/Alilnvest-Codal/"><img src="https://img.shields.io/pypi/v/Alilnvest-Codal?label=PyPI&color=blue" alt="نسخه در PyPI"></a>
+  <a href="https://pypi.org/project/Alilnvest-Codal/"><img src="https://img.shields.io/pypi/pyversions/Alilnvest-Codal" alt="نسخه‌های پشتیبانی‌شده Python"></a>
+  <a href="https://github.com/Alilnvest/Alinvest-Codal"><img src="https://img.shields.io/badge/GitHub-Repository-black?logo=github" alt="مخزن GitHub"></a>
+  <img src="https://img.shields.io/badge/Version-1.9.0-green" alt="نسخه 1.9.0">
+  <img src="https://img.shields.io/badge/Data-Codal-orange" alt="منبع داده: کدال">
+  <img src="https://img.shields.io/badge/License-MIT-lightgrey" alt="مجوز MIT">
 </p>
 
 ---
 
-## حمایت از توسعه پروژه
-
-اگر این کتابخانه برای شما مفید است، می‌توانید با حمایت مالی به ادامه توسعه، نگهداری و اضافه‌شدن قابلیت‌های جدید کمک کنید. حمایت شما به بهبود ابزارهای داده کدال و توسعه قابلیت‌های جدید برای جامعه Python کمک می‌کند.
-
-<p align="center">
-  <a href="https://github.com/Alilnvest/Alilnvest-Codal">
-    <img src="https://img.shields.io/badge/GitHub-%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D9%87%20%D9%85%D8%AE%D8%B2%D9%86-181717?logo=github&logoColor=white" alt="مشاهده مخزن GitHub">
-  </a>
-  <a href="https://pypi.org/project/Alilnvest-Codal/">
-    <img src="https://img.shields.io/badge/PyPI-%D9%86%D8%B5%D8%A8%20%D9%BE%DA%A9%DB%8C%D8%AC-3775A9?logo=pypi&logoColor=white" alt="نصب از PyPI">
-  </a>
-  <a href="https://daramet.com/Alilnvest">
-    <img src="https://img.shields.io/badge/%D8%AD%D9%85%D8%A7%DB%8C%D8%AA%20%D8%A7%D8%B2%20%D8%AA%D9%88%D8%B3%D8%B9%D9%87-Alilnvest-159e89" alt="حمایت از توسعه Alilnvest">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://daramet.com/Alilnvest">
-    <img src="https://raw.githubusercontent.com/Alilnvest/Alilnvest-Codal/main/assets/donation.svg" alt="حمایت مالی از توسعه Alilnvest" width="920">
-  </a>
-</p>
-
-<p align="center">
-  <strong>لینک حمایت مالی:</strong>
-  <a href="https://daramet.com/Alilnvest">https://daramet.com/Alilnvest</a>
-</p>
-
 ## معرفی
 
-**Alilnvest-Codal** یک کتابخانه پایتون برای جست‌وجو، دریافت و پردازش اطلاعیه‌ها و صورت‌های مالی منتشرشده در سامانه کدال ایران است.
+**Alilnvest-Codal** یک کتابخانهٔ پایتون برای جست‌وجو و دریافت اطلاعیه‌ها و داده‌های ساختاریافتهٔ منتشرشده در سامانهٔ کدال است. کتابخانه گزارش‌های مالی شرکت‌ها، فعالیت ماهانه، اطلاعات تکمیلی اطلاعیه‌ها و گزارش‌های ویژهٔ صندوق‌های سرمایه‌گذاری را در قالب‌هایی قابل استفاده در برنامه‌های پایتون ارائه می‌کند.
 
-این کتابخانه برای توسعه‌دهندگان پایتون، تحلیلگران بنیادی، ربات‌های بورسی و سامانه‌های پردازش اطلاعات مالی طراحی شده است.
-
-با استفاده از این کتابخانه می‌توانید اطلاعیه‌های کدال را جست‌وجو کنید، صورت‌های مالی شرکت‌ها را دریافت کنید، گزارش‌های تاریخی را بررسی کنید و داده‌ها را برای تحلیل‌های بعدی آماده کنید.
+این کتابخانه برای تحلیل‌گران، توسعه‌دهندگان ابزارهای مالی، سامانه‌های آرشیو و ربات‌های اطلاع‌رسانی قابل استفاده است. داده‌ها از کدال دریافت می‌شوند؛ بنابراین شکل و دسترس‌پذیری هر گزارش به اطلاعیهٔ منتشرشده و پاسخ سامانه وابسته است.
 
 ## قابلیت‌ها
 
-- دریافت صورت سود و زیان
-- دریافت ترازنامه یا صورت وضعیت مالی
-- دریافت صورت جریان وجوه نقد
-- دریافت صورت تغییرات حقوق مالکانه
-- دریافت صورت سود و زیان جامع
-- دریافت گزارش فعالیت ماهانه و جدول‌های موضوعی آن
-- دریافت پورتفوی سرمایه‌گذاری شرکت‌ها و صندوق‌ها
-- دریافت فهرست شرکت‌های فرعی و وابسته و اعضای هیئت‌مدیره از پیوست‌های اطلاعیه
-- دریافت متن نظر حسابرس و snapshot چند صورت مالی
-- جست‌وجوی اطلاعیه‌های منتشرشده در کدال
-- دریافت گزارش‌ها بر اساس بازه زمانی
-- پشتیبانی از تاریخ شمسی جلالی
-- مدیریت درخواست‌های شبکه
-- تلاش مجدد برای درخواست‌های ناموفق
-- مدیریت خطاهای شبکه و محدودیت نرخ درخواست
-- پشتیبانی از cache برای کاهش درخواست‌های تکراری
-- دریافت داده‌های ساختاریافته برای تحلیل‌های مالی
-- پشتیبانی از قابلیت‌های async به‌صورت اختیاری
+- جست‌وجوی اطلاعیه‌ها بر اساس نماد و بازهٔ زمانی شمسی
+- دریافت صورت سود و زیان، ترازنامه و صورت جریان وجوه نقد
+- دریافت صورت تغییرات حقوق مالکانه و صورت سود و زیان جامع
+- دریافت گزارش فعالیت ماهانه و جدول‌های آن
+- دریافت شرکت‌های فرعی و وابسته و اعضای هیئت‌مدیره از پیوست اطلاعیه‌ها
+- دریافت متن نظر حسابرس و ساخت snapshot از چند صورت مالی
+- دریافت صورت‌های اختصاصی صندوق با انتخاب شیت از منوی همان اطلاعیه
+- نگهداری دادهٔ ساختاریافته در `FinancialReport` و `PortfolioReport`
+- پشتیبانی از cache، کنترل فاصلهٔ درخواست‌ها، retry و مدیریت محدودیت نرخ
+- APIهای async اختیاری برای صورت سود و زیان و ترازنامه
+- خروجی گرفتن از DataFrameها در CSV، Excel و JSON
 
 ## نصب
 
-برای نصب آخرین نسخه از PyPI:
+برای نصب از PyPI:
 
 ```bash
 python -m pip install --upgrade Alilnvest-Codal
 ```
 
-برای نصب قابلیت‌های اختیاری Async:
+برای نصب قابلیت‌های async:
 
 ```bash
 python -m pip install "Alilnvest-Codal[async]"
 ```
 
-### نصب نسخه‌ی در حال توسعه از مخزن
+### نصب از سورس و اجرای تست‌ها
 
 ```bash
-git clone https://github.com/Alilnvest/Alilnvest-Codal.git
-cd Alilnvest-Codal
+git clone https://github.com/Alilnvest/Alinvest-Codal.git
+cd Alinvest-Codal
 python -m pip install -e ".[test]"
 python -m pytest -q
 ```
 
-برای قابلیت‌های Async همراه با ابزار تست، از `python -m pip install -e ".[async,test]"` استفاده کنید. تست‌های واحد باید بدون ارسال درخواست زنده به کدال اجرا شوند.
+تست‌های واحد برای اجرا به اتصال زنده به کدال نیاز ندارند. برای نصب هم‌زمان ابزار تست و قابلیت async:
 
-## پیش‌نیازها
-
-- Python نسخه 3.10 یا بالاتر
-- دسترسی اینترنت برای دریافت اطلاعات کدال
-- نصب وابستگی‌ها از طریق PyPI
+```bash
+python -m pip install -e ".[async,test]"
+```
 
 ## شروع سریع
 
-پس از نصب، کتابخانه را وارد برنامه کنید:
-
-```python
-import alilnvest_codal as cp
-```
-
-### دریافت صورت سود و زیان
-
 ```python
 import alilnvest_codal as cp
 
-reports = cp.income_statement(
-    "فولاد",
-    max_reports=5,
-)
+reports = cp.income_statement("فولاد", max_reports=1)
 
-for report in reports:
-    print(report)
-```
-
-### دریافت ترازنامه
-
-```python
-import alilnvest_codal as cp
-
-reports = cp.balance_sheet(
-    "فولاد",
-    max_reports=5,
-)
-
-for report in reports:
-    print(report)
-```
-
-### دریافت صورت جریان وجوه نقد
-
-```python
-import alilnvest_codal as cp
-
-reports = cp.cash_flow_statement(
-    "فولاد",
-    max_reports=5,
-)
-
-for report in reports:
-    print(report)
-```
-
-### دریافت صورت‌های تکمیلی
-
-```python
-import alilnvest_codal as cp
-
-equity = cp.equity_changes_statement("فولاد", max_reports=1)
-comprehensive = cp.comprehensive_income_statement("فولاد", max_reports=1)
-
-for report in equity + comprehensive:
-    print(report.title, report.period_end, report.statement_kind)
+if reports:
+    report = reports[0]
+    print("عنوان:", report.title)
+    print("شماره پیگیری:", report.tracing_no)
+    print("پایان دوره:", report.period_end)
+    print("نوع صورت:", report.statement_kind)
     print(report.row_code_df)
 ```
 
-در نسخه 1.9.0 مقدار `statement_kind` برای این دو API به‌ترتیب `equity` و `comprehensive` است. برای سه صورت اصلی، مقادیر آن `income`، `balance` و `cashflow` هستند. نوع شیت برگشتی با API درخواست‌شده اعتبارسنجی می‌شود.
+توابع گزارش مالی معمولاً فهرستی از گزارش‌ها می‌دهند. با `max_reports` می‌توان تعداد گزارش‌های درخواستی را محدود کرد؛ برای آزمون اولیه یا دریافت آخرین گزارش، مقدار `1` مناسب است.
 
-### جست‌وجوی اطلاعیه‌های کدال
+## انواع گزارش
+
+### صورت‌های مالی شرکت‌ها
 
 ```python
 import alilnvest_codal as cp
 
+income = cp.income_statement("فولاد", max_reports=3)
+balance = cp.balance_sheet("فولاد", max_reports=3)
+cash_flow = cp.cash_flow_statement("فولاد", max_reports=3)
+equity = cp.equity_changes_statement("فولاد", max_reports=3)
+comprehensive = cp.comprehensive_income_statement("فولاد", max_reports=3)
+```
+
+برچسب `statement_kind` در نسخهٔ 1.9.0 برای این توابع به‌ترتیب چنین است:
+
+- `income_statement` ← `income`
+- `balance_sheet` ← `balance`
+- `cash_flow_statement` ← `cashflow`
+- `equity_changes_statement` ← `equity`
+- `comprehensive_income_statement` ← `comprehensive`
+
+انتخاب شیت تلفیقی یا غیرتلفیقی با توجه به عنوان اطلاعیه انجام می‌شود. نوع شیت برگشتی نیز اعتبارسنجی می‌شود تا شیتِ نامتناسب، مثلاً ترازنامه به‌جای جریان نقد، به‌عنوان گزارش صحیح برنگردد.
+
+### دریافت جدیدترین گزارش
+
+برای دریافت یک گزارش، از میان‌برهای زیر استفاده کنید:
+
+```python
+latest_income = cp.latest_income("فولاد")
+latest_balance = cp.latest_balance_sheet("فولاد")
+latest_cash_flow = cp.latest_cash_flow("فولاد")
+```
+
+اگر گزارش مناسب پیدا نشود، تابع به‌جای دسترسی به عضو ناموجود، خطای معنادار کتابخانه را بالا می‌آورد.
+
+### جست‌وجوی اطلاعیه‌ها
+
+```python
 letters = cp.search_letters(
     "فولاد",
+    from_date="1404/01/01",
+    to_date="1404/12/29",
     max_pages=1,
 )
 
 for letter in letters:
-    print(letter)
+    print(letter.tracing_no, letter.title, letter.publish_date_time)
 ```
 
-### دریافت نمای کلی اطلاعات مالی شرکت
+## گزارش فعالیت ماهانه
+
+کتابخانه چند سطح API برای پیدا کردن اطلاعیهٔ ماهانه و خواندن جدول‌های آن دارد.
+
+### پیدا کردن اطلاعیهٔ ماهانه
 
 ```python
 import alilnvest_codal as cp
 
-snapshot = cp.financial_snapshot("فولاد")
-
-print(snapshot)
-```
-
-### گزارش فعالیت ماهانه
-
-```python
-import alilnvest_codal as cp
-
-# اطلاعیه‌ها به صورت Letter تایپ‌شده
+# فهرست اطلاعیه‌های ماهانه، جدیدترین ابتدا
 letters = cp.list_monthly_letters("شپنا", max_reports=10)
+
+# جدیدترین اطلاعیهٔ ماهانه
 latest = cp.latest_monthly_letter("شپنا")
-tir = cp.find_monthly_letter("شپنا", "1405/04")  # دوره شمسی
 
-# گزارش یک دوره یا یک tracing number معین؛ جدول‌ها بر اساس موضوع گروه‌بندی می‌شوند
-activity = cp.get_monthly_activity("شپنا", tracing_no=tir.tracing_no)
-print(activity["meta"])
-print({topic: len(frames) for topic, frames in activity["tables"].items()})
-
-# میان‌بر برای جدول‌های پرکاربرد
-sales = cp.get_monthly_production_sales("شپنا", tracing_no=tir.tracing_no)
-materials = cp.get_monthly_materials("شپنا", tracing_no=tir.tracing_no)
-
-# API قبلی برای دریافت چند گزارش ساختاریافته نیز حفظ شده است
-reports = cp.monthly_activity("شپنا", max_reports=5)
+# اطلاعیه‌ای که عنوانش دورهٔ شمسی را دارد
+monthly_letter = cp.find_monthly_letter("شپنا", "1405/04")
+print(monthly_letter.tracing_no, monthly_letter.title)
 ```
 
-`list_monthly_letters` و `find_monthly_letter` برای فهرست یا انتخاب اطلاعیه هستند؛ برخی اطلاعیه‌ها فقط PDF یا HTML دارند و بنابراین در توابعی که datasource ساختاریافته می‌خواهند، جدول قابل استخراج ندارند.
+`find_monthly_letter` دوره را با قالبی مانند `1405/04` می‌گیرد. این توابع اطلاعیه را پیدا می‌کنند و `Letter` برمی‌گردانند؛ وجود اطلاعیه به‌تنهایی تضمین نمی‌کند که کدال برای آن datasource جدولی ارائه کرده باشد. بعضی اطلاعیه‌ها ممکن است فقط HTML یا PDF داشته باشند.
 
-## فهرست انواع گزارش و APIها
-
-| نوع گزارش | تابع | خروجی معمول | نکته |
-|---|---|---|---|
-| صورت سود و زیان | `income_statement(symbol, ...)` | فهرستی از `FinancialReport` | شیت تلفیقی/غیرتلفیقی بر اساس عنوان انتخاب می‌شود |
-| ترازنامه / صورت وضعیت مالی | `balance_sheet(symbol, ...)` | فهرستی از `FinancialReport` | برای شرکت‌ها و ناشران |
-| جریان وجوه نقد | `cash_flow_statement(symbol, ...)` | فهرستی از `FinancialReport` | شیت ناسازگار یا fallback پذیرفته نمی‌شود |
-| تغییرات حقوق مالکانه | `equity_changes_statement(symbol, ...)` | فهرستی از `FinancialReport` | `statement_kind="equity"` |
-| سود و زیان جامع | `comprehensive_income_statement(symbol, ...)` | فهرستی از `FinancialReport` | `statement_kind="comprehensive"` |
-| فعالیت ماهانه (ساختاریافته) | `monthly_activity(symbol, ...)` | فهرستی از `FinancialReport` | جدول‌ها در propertyِ `tables` نیز در دسترس‌اند |
-| اطلاعیه‌های فعالیت ماهانه | `list_monthly_letters`, `find_monthly_letter`, `latest_monthly_letter` | `Letter` | برای جست‌وجو و انتخاب اطلاعیه، حتی اگر جدول نداشته باشد |
-| جدول‌های گزارش ماهانه | `get_monthly_activity` | دیکشنری شامل `meta`, `tables`, `all_frames` | جدول‌ها بر اساس موضوع گروه‌بندی می‌شوند |
-| تولید و فروش ماهانه | `get_monthly_production_sales` | `pandas.DataFrame` | نخستین جدول تولید/فروش مناسب را می‌دهد |
-| مواد اولیه ماهانه | `get_monthly_materials` | `pandas.DataFrame` | اگر جدول مواد نباشد `CodalError` می‌دهد |
-| پورتفوی شرکت | `fund_portfolio(symbol, ...)` | فهرستی از `PortfolioReport` | خالی‌بودن برای شرکتی که افشا ندارد طبیعی است |
-| شرکت‌های فرعی | `subsidiary_companies(symbol, ...)` | فهرستی از `PortfolioReport` | از شیتِ دقیق در پیوست اکسل اطلاعیه |
-| شرکت‌های وابسته | `affiliated_companies(symbol, ...)` | فهرستی از `PortfolioReport` | از شیتِ دقیق در پیوست اکسل اطلاعیه |
-| اعضای هیئت‌مدیره | `board_members(symbol, ...)` | فهرستی از `PortfolioReport` | از شیتِ دقیق در پیوست اکسل اطلاعیه |
-| متن نظر حسابرس | `auditor_opinion_text(symbol, ...)` | نتیجه‌های متنی با شماره پیگیری و منبع | از datasource یا HTML اطلاعیه |
-| نمای کلی مالی | `financial_snapshot(symbol, ...)` | `FinancialSnapshot` | چند صورت را ترکیب می‌کند؛ مالکیت اختیاری است |
-| صورت‌های صندوق | `fund_income_statement`, `fund_net_assets`, `fund_net_assets_activity`, `fund_cash_flow_statement` | فهرستی از `FinancialReport` | فقط برای صندوق سرمایه‌گذاری؛ شیت از منوی همان اطلاعیه انتخاب می‌شود |
-
-توابع `latest_income`، `latest_balance_sheet` و `latest_cash_flow` میان‌برهایی هستند که یک گزارش از نوع مربوط را برمی‌گردانند. APIهای پورتفوی و صورت‌های اختصاصی صندوق با گزارش‌های شرکت‌های صنعتی یکی نیستند.
-
-### نمونه گزارش‌های مالکیت و اعضای هیئت‌مدیره
+### خواندن جدول‌های یک گزارش ماهانه
 
 ```python
-import alilnvest_codal as cp
+activity = cp.get_monthly_activity(
+    "شپنا",
+    tracing_no=monthly_letter.tracing_no,
+)
 
-subsidiaries = cp.subsidiary_companies("فولاد", max_reports=1, max_scan=8)
-affiliates = cp.affiliated_companies("فولاد", max_reports=1, max_scan=8)
-board = cp.board_members("فولاد", max_reports=1, max_scan=8)
+print(activity["meta"])
+for topic, frames in activity["tables"].items():
+    print(topic, len(frames))
+
+# عنوان جدول‌ها و DataFrameهای استخراج‌شده
+for title, dataframe in activity["all_frames"].items():
+    print(title, dataframe.shape)
+```
+
+خروجی `get_monthly_activity` یک دیکشنری با این کلیدهاست:
+
+- `meta`: اطلاعات نماد، عنوان، شماره پیگیری، دوره، واحد و تاریخ اطلاعیه
+- `tables`: فهرست DataFrameها که بر اساس موضوع‌هایی مانند تولید، فروش، مواد اولیه و انرژی دسته‌بندی شده‌اند
+- `all_frames`: همهٔ جدول‌های استخراج‌شده، با عنوان جدول به‌عنوان کلید
+
+اگر `tracing_no` ندهید، کتابخانه جدیدترین اطلاعیهٔ ماهانه را برای نماد پیدا می‌کند. اگر شماره پیگیری بدهید، همان اطلاعیه خوانده می‌شود و تعلق آن به نماد بررسی می‌شود.
+
+### میان‌برهای جدول ماهانه
+
+```python
+# نخستین جدول مرتبط با تولید یا فروش
+sales = cp.get_monthly_production_sales(
+    "شپنا",
+    tracing_no=monthly_letter.tracing_no,
+)
+
+# جدول مواد اولیه/مصرفی؛ اگر در گزارش نباشد CodalError بالا می‌آید
+materials = cp.get_monthly_materials(
+    "شپنا",
+    tracing_no=monthly_letter.tracing_no,
+)
+
+print(sales.head())
+print(materials.head())
+```
+
+### API سازگار برای دریافت چند گزارش ماهانه
+
+```python
+monthly_reports = cp.monthly_activity(
+    "شپنا",
+    from_date="1404/01/01",
+    max_reports=5,
+)
+
+for report in monthly_reports:
+    print(report.title, report.tracing_no, report.period_end)
+    print(report.statement_kind)  # برای گزارش ماهانه معمولاً None است
+    for table_name, dataframe in report.tables.items():
+        print(table_name, dataframe.shape)
+```
+
+`monthly_activity` از مدل `FinancialReport` استفاده می‌کند و برای حفظ سازگاری با API گزارش‌ها، دادهٔ اصلی در `row_code_df` و جدول‌های datasource در `tables` در دسترس‌اند. `period_end` نام مستعار `period_end_to_date` است.
+
+## گزارش‌های تکمیلی اطلاعیه‌ها
+
+### شرکت‌های فرعی، وابسته و اعضای هیئت‌مدیره
+
+این اطلاعات از شیت‌های دقیق در پیوست Excel اطلاعیه خوانده می‌شوند، نه از شیت‌های صورت مالی. تعداد پیوست‌های بررسی‌شده را با `max_scan` محدود کنید تا دانلودهای غیرضروری انجام نشود.
+
+```python
+subsidiaries = cp.subsidiary_companies(
+    "فولاد", max_reports=1, max_scan=8
+)
+affiliates = cp.affiliated_companies(
+    "فولاد", max_reports=1, max_scan=8
+)
+board = cp.board_members(
+    "فولاد", max_reports=1, max_scan=8
+)
 
 for report in subsidiaries + affiliates + board:
     print(report.title, report.tracing_no, report.grid_df.shape)
 ```
 
-`max_reports` تعداد نتیجه‌ها و `max_scan` سقف تعداد پیوست‌های اکسلِ بررسی‌شده برای یافتن شیت را محدود می‌کند. اگر در بازه‌ی جست‌وجو افشایی وجود نداشته باشد، فهرست خالی می‌تواند نتیجه‌ی معتبر باشد.
+اگر برای نماد یا بازهٔ مورد جست‌وجو گزارشی از این نوع منتشر نشده باشد، فهرست خالی می‌تواند نتیجهٔ طبیعی باشد. مقدار پیش‌فرض `max_scan` محدود است؛ برای جست‌وجوی بیشتر می‌توان آن را افزایش داد. مقدار `None` جست‌وجو را بدون سقف اسکن می‌کند و ممکن است پیوست‌های بیشتری دریافت کند.
 
-### نمونه گزارش صندوق سرمایه‌گذاری
+### پورتفوی شرکت
 
 ```python
-import alilnvest_codal as cp
-
-# نماد باید متعلق به صندوق سرمایه‌گذاری باشد.
-reports = cp.fund_net_assets("یک صندوق", max_reports=1)
+portfolio = cp.fund_portfolio(
+    "فولاد",
+    from_date="1404/01/01",
+    max_reports=1,
+)
 ```
 
-کتابخانه صورت جریان نقد صندوق را با «فعالیت خالص دارایی‌ها» جایگزین نمی‌کند؛ اگر شیت جریان نقد در منوی اطلاعیه نباشد، آن شیت در دسترس نیست و با صورت دیگری جایگزین نمی‌شود.
+نام تاریخی تابع `fund_portfolio` است؛ این تابع گزارش پورتفوی قابل‌اعمال بر نماد را می‌گیرد. خروجی خالی برای نمادی که چنین افشایی ندارد، به‌خودی‌خود نشانهٔ خرابی کتابخانه نیست.
 
-## ساختار خروجی گزارش
+### متن نظر حسابرس
 
-توابع صورت‌های مالی فهرستی از `FinancialReport` برمی‌گردانند. فیلدهای پرکاربرد شامل `tracing_no`، `title`، `period_end_to_date`، `period_end` (نام مستعار سازگار)، `statement_kind`، `sheet_id`، `sheet_alias` و `row_code_df` هستند. `tables` جدول‌های datasource را به‌صورت DataFrameهای نام‌گذاری‌شده در دسترس می‌گذارد؛ این property برای گزارش ماهانه نیز قابل استفاده است. فیلدهای اصلی و ساختار `row_code_df` حفظ شده‌اند.
+```python
+opinions = cp.auditor_opinion_text(
+    "فولاد",
+    from_date="1404/01/01",
+    max_reports=1,
+)
+
+for opinion in opinions:
+    print(opinion["tracing_no"], opinion["title"])
+    print(opinion["period_end_to_date"])
+    print(opinion["text"])
+```
+
+نتیجه می‌تواند شامل شماره پیگیری، عنوان، پایان دوره، متن و منبع استخراج باشد. بسته به اطلاعیه، متن از datasource یا HTML همان اطلاعیه خوانده می‌شود.
+
+### نمای کلی مالی
+
+```python
+snapshot = cp.financial_snapshot(
+    "فولاد",
+    max_reports=1,
+    include_ownership=False,
+)
+
+print(snapshot.title, snapshot.period_end_to_date)
+print(snapshot.income_statement)
+print(snapshot.balance_sheet)
+print(snapshot.cash_flow)
+```
+
+`financial_snapshot` اطلاعات چند صورت را در قالب `FinancialSnapshot` کنار هم قرار می‌دهد. بخش اطلاعات مالکیت اختیاری است و با `include_ownership` کنترل می‌شود.
+
+## گزارش‌های صندوق‌های سرمایه‌گذاری
+
+توابع زیر برای نماد صندوق سرمایه‌گذاری هستند و با صورت‌های متداول ناشر صنعتی فرق دارند:
+
+```python
+fund_income = cp.fund_income_statement("یک صندوق", max_reports=1)
+net_assets = cp.fund_net_assets("یک صندوق", max_reports=1)
+net_assets_activity = cp.fund_net_assets_activity("یک صندوق", max_reports=1)
+fund_cash_flow = cp.fund_cash_flow_statement("یک صندوق", max_reports=1)
+```
+
+کتابخانه منوی شیت هر اطلاعیهٔ صندوق را بررسی می‌کند. «فعالیت خالص دارایی‌ها» به‌عنوان صورت جریان وجوه نقد استفاده نمی‌شود؛ اگر شیت جریان نقد واقعاً در اطلاعیه نباشد، با شیت دیگری جایگزین نخواهد شد.
+
+## بازهٔ زمانی
+
+تاریخ‌ها شمسی و با قالب `YYYY/MM/DD` هستند. برای محدودکردن جست‌وجو، `from_date`، `to_date` یا هر دو را مشخص کنید:
+
+```python
+reports = cp.income_statement(
+    "فولاد",
+    from_date="1404/01/01",
+    to_date="1404/12/29",
+    max_reports=5,
+)
+```
+
+- `from_date`: ابتدای بازهٔ انتشار اطلاعیه‌ها
+- `to_date`: انتهای بازهٔ انتشار اطلاعیه‌ها
+- `max_reports`: حداکثر تعداد گزارش‌های برگشتی
+
+اگر تاریخ شروع مشخص نشود، سیاست پیش‌فرض جست‌وجوی کتابخانه اعمال می‌شود. برای گزارش‌های قدیمی‌تر، `from_date` را صریح تنظیم کنید.
+
+## مدل خروجی و ذخیرهٔ داده
+
+توابع صورت مالی، معمولاً فهرستی از `FinancialReport` برمی‌گردانند. فیلدهای پرکاربرد:
+
+- `tracing_no`: شماره پیگیری اطلاعیه
+- `title`: عنوان اطلاعیه
+- `period_end_to_date` و نام مستعار `period_end`: پایان دوره
+- `statement_kind`: نوع صورت، در صورت تشخیص یا تعیین از API درخواست‌شده
+- `sheet_id`، `sheet_title` و `sheet_alias`: مشخصات شیت دریافت‌شده
+- `row_code_df`: DataFrame اصلی با سرفصل‌های صورت
+- `tables`: DataFrameهای جدول‌های datasource با نام‌های قابل‌خواندن
+- `raw`: پاسخ ساختاریافتهٔ datasource
 
 ```python
 report = cp.income_statement("فولاد", max_reports=1)[0]
-print(report.tracing_no, report.period_end, report.statement_kind)
-print(report.row_code_df)
 report.to_csv("income.csv")
 report.to_excel("income.xlsx")
 report.to_json("income.json")
 ```
 
-توابع شرکت‌های فرعی، وابسته و اعضای هیئت‌مدیره `PortfolioReport` برمی‌گردانند؛ جدول آن‌ها در `grid_df` است. اگر هیچ گزارش منطبق با نماد یا بازه پیدا نشود، بسیاری از توابع فهرست خالی می‌دهند؛ این با خطای شبکه یا خطای پردازش یکی نیست.
+گزارش‌های جدولی مانند شرکت‌های فرعی و اعضای هیئت‌مدیره از `PortfolioReport` استفاده می‌کنند و DataFrame آن‌ها در `grid_df` قرار دارد.
 
-## دریافت گزارش بر اساس بازه زمانی
+## کنترل سرعت درخواست‌ها
 
-تاریخ‌ها باید با قالب شمسی زیر مشخص شوند:
-
-```text
-YYYY/MM/DD
-```
-
-مثال:
+برای تعیین فاصلهٔ درخواست‌ها و تعداد تلاش مجدد:
 
 ```python
-import alilnvest_codal as cp
-
-reports = cp.income_statement(
-    "فولاد",
-    from_date="1403/01/01",
-    to_date="1403/12/30",
-    max_reports=20,
-)
-
-for report in reports:
-    print(report)
-```
-
-### پارامترهای تاریخ
-
-| پارامتر | توضیحات |
-|---|---|
-| `from_date` | تاریخ شروع دریافت اطلاعات |
-| `to_date` | تاریخ پایان دریافت اطلاعات |
-| `max_reports` | حداکثر تعداد گزارش‌های درخواستی |
-
-برای دریافت دقیق اطلاعات تاریخی، پیشنهاد می‌شود هر دو پارامتر `from_date` و `to_date` مشخص شوند.
-
-## تنظیم درخواست‌ها
-
-برای کنترل نحوه ارسال درخواست‌ها به کدال می‌توانید از تابع `configure()` استفاده کنید:
-
-```python
-import alilnvest_codal as cp
-
 cp.configure(
     min_delay=2.0,
     max_delay=3.5,
@@ -338,74 +353,19 @@ cp.configure(
 )
 ```
 
-### پارامترهای تنظیمات
+برای تنظیم محافظه‌کارانه از `cp.safe_mode()` و برای اجرای سریع‌تر در کارهای تعاملی از `cp.fast_mode()` استفاده کنید. تنظیم سریع تضمین نمی‌کند که سرویس کدال درخواست‌ها را محدود نکند. رعایت فاصلهٔ مناسب برای کاهش فشار روی سرویس توصیه می‌شود.
 
-| پارامتر | توضیحات |
-|---|---|
-| `min_delay` | حداقل فاصله بین درخواست‌ها |
-| `max_delay` | حداکثر فاصله بین درخواست‌ها |
-| `max_retries` | تعداد تلاش مجدد در صورت خطای موقت |
-| `symbol_min_delay` | حداقل فاصله هنگام تغییر نماد |
-| `symbol_max_delay` | حداکثر فاصله هنگام تغییر نماد |
+کتابخانه پاسخ‌های 429 و محدودیت نرخ را مدیریت می‌کند. پس از تشخیص rate limit ممکن است درخواست‌های بعدی متوقف شوند یا با فاصلهٔ بیشتر انجام شوند. از اجرای هم‌زمان درخواست‌های پرتعداد، به‌خصوص روی یک IP، خودداری کنید.
 
-### حالت محافظه‌کارانه
+## Cache
 
-برای اجرای طولانی‌مدت می‌توانید از تنظیمات محافظه‌کارانه استفاده کنید:
+Cache برای استفادهٔ مجدد از پاسخ‌های دریافت‌شده و کاهش درخواست‌های تکراری در نظر گرفته شده است:
 
 ```python
-import alilnvest_codal as cp
-
-cp.safe_mode()
-```
-
-### حالت سریع
-
-برای اجرای سبک و تعاملی:
-
-```python
-import alilnvest_codal as cp
-
-cp.fast_mode()
-```
-
-> رعایت فاصله زمانی و مدیریت درخواست‌ها فشار روی سرویس کدال را کاهش می‌دهد، اما هیچ تنظیمی تضمین نمی‌کند که IP یا دسترسی کاربر هرگز محدود نشود.
-
-## مدیریت محدودیت درخواست‌ها
-
-کتابخانه برای مدیریت بهتر شرایط شبکه از سازوکارهای زیر استفاده می‌کند:
-
-- رعایت مقدار `Retry-After` در پاسخ سرور
-- تلاش مجدد برای خطاهای موقت
-- استفاده از backoff
-- مدیریت خطاهای HTTP 429
-- Circuit Breaker برای شکست‌های متوالی
-- توقف درخواست‌های بعدی پس از تشخیص محدودیت شدید
-
-برای اجرای چند پردازه یا چند سرویس روی یک IP، استفاده از صف درخواست مرکزی و مدیریت نرخ مشترک توصیه می‌شود.
-
-## مدیریت Cache
-
-کتابخانه برای کاهش درخواست‌های تکراری از سیستم cache استفاده می‌کند.
-
-مزایای استفاده از cache:
-
-- کاهش درخواست‌های تکراری به کدال
-- استفاده مجدد از داده‌های دریافت‌شده
-- کاهش مصرف منابع شبکه
-- مناسب برای پردازش داده‌های تاریخی
-- کاهش احتمال دریافت چندباره داده‌های یکسان
-
-### پاک‌کردن Cache
-
-```python
-import alilnvest_codal as cp
-
 cp.clear_cache()
 ```
 
-### تنظیمات محیطی Cache
-
-در صورت نیاز می‌توانید تنظیمات را از طریق متغیرهای محیطی مشخص کنید:
+برای تنظیم مسیر cache یا برخی گزینه‌های HTTP از متغیرهای محیطی استفاده کنید:
 
 ```bash
 export CODAL_CACHE_DIR=~/bourse_reports/codal_cache
@@ -414,7 +374,7 @@ export CODAL_MAX_RETRIES=3
 export CODAL_LOG_LEVEL=INFO
 ```
 
-در ویندوز:
+در PowerShell ویندوز:
 
 ```powershell
 $env:CODAL_CACHE_DIR="$HOME\bourse_reports\codal_cache"
@@ -425,200 +385,100 @@ $env:CODAL_LOG_LEVEL="INFO"
 
 ## مدیریت خطاها
 
-کتابخانه برای خطاهای رایج، استثناهای ساختاریافته ارائه می‌کند:
+خطاهای کتابخانه از جمله موارد زیر قابل مدیریت‌اند:
 
 ```python
 import alilnvest_codal as cp
 
 try:
-    reports = cp.income_statement(
-        "نماد_نامعتبر",
-    )
-
+    reports = cp.income_statement("نماد_نامعتبر", max_reports=1)
 except cp.SymbolNotFoundError as exc:
-    print("نماد پیدا نشد:", exc.symbol)
-
+    print("نماد پیدا نشد:", exc)
 except cp.RateLimitError as exc:
-    print("محدودیت درخواست:", exc.retry_after)
-
+    print("محدودیت نرخ درخواست:", exc)
 except cp.NetworkError as exc:
-    print("خطای شبکه:", exc.status_code)
+    print("خطای شبکه:", exc)
+except cp.DataSourceError as exc:
+    print("گزارش یا datasource قابل استفاده نبود:", exc)
 ```
 
-### خطاهای قابل مدیریت
+- `SymbolNotFoundError`: نماد پیدا نشد.
+- `RateLimitError`: کدال نرخ درخواست را محدود کرده است.
+- `NetworkError`: ارتباط شبکه یا پاسخ HTTP با مشکل روبه‌رو شده است.
+- `DataSourceError`: گزارش یا شیت ساختاریافتهٔ مورد انتظار قابل استفاده نبود.
+- `ExcelParseError`: فایل یا جدول Excel قابل پردازش نبود.
 
-| نوع خطا | توضیحات |
-|---|---|
-| `SymbolNotFoundError` | نماد یا اطلاعیه موردنظر پیدا نشده است |
-| `RateLimitError` | سرویس کدال محدودیت نرخ درخواست اعمال کرده است |
-| `NetworkError` | خطا در ارتباط با سرویس یا پاسخ HTTP |
-| `DataSourceError` | داده دریافت شده اما قابل پردازش نیست |
-| `ExcelParseError` | فایل یا جدول Excel قابل پردازش نیست |
+فهرست خالی با exception فرق دارد: فهرست خالی یعنی تابع در جست‌وجوی انجام‌شده گزارشی برنگردانده؛ exception به معنی رخ‌دادن خطایی است که به شکل استثنا گزارش شده است.
 
-## استفاده از API غیرهم‌زمان
+## API غیرهم‌زمان
 
-برای استفاده از قابلیت‌های Async، ابتدا وابستگی اختیاری را نصب کنید:
+قابلیت Async اختیاری است:
 
 ```bash
 python -m pip install "Alilnvest-Codal[async]"
 ```
 
-سپس:
+نمونه:
 
 ```python
 import asyncio
-
 from alilnvest_codal import async_income_statement
 
-
 async def main():
-    reports = await async_income_statement(
-        "فولاد",
-        max_reports=5,
-    )
-
+    reports = await async_income_statement("فولاد", max_reports=3)
     for report in reports:
-        print(report)
-
+        print(report.title, report.period_end)
 
 asyncio.run(main())
 ```
 
-## خروجی گرفتن از گزارش‌ها
-
-گزارش‌های مالی را می‌توان در قالب‌های مختلف ذخیره کرد:
-
-```python
-import alilnvest_codal as cp
-
-reports = cp.income_statement(
-    "فولاد",
-    max_reports=1,
-)
-
-report = reports[0]
-
-report.to_csv("income_statement.csv")
-report.to_excel("income_statement.xlsx")
-report.to_json("income_statement.json")
-```
-
-## کاربردها
-
-Alilnvest-Codal می‌تواند در پروژه‌های مختلف استفاده شود:
-
-1. توسعه سامانه‌های تحلیل بنیادی
-2. ساخت ربات‌های اطلاع‌رسانی بازار سرمایه
-3. جمع‌آوری تاریخچه صورت‌های مالی
-4. پردازش و مقایسه گزارش‌های مالی دوره‌ای
-5. توسعه داشبوردهای مالی
-6. ساخت سیستم‌های آرشیو اطلاعات کدال
-7. دریافت و پردازش خودکار اطلاعیه‌ها
-8. تولید گزارش‌های ساختاریافته برای سامانه‌های داخلی
-
-## اتصال به ربات‌ها و سامانه‌های اطلاع‌رسانی
-
-این کتابخانه می‌تواند در کنار برنامه‌های مستقل برای ارسال گزارش‌های مالی و اطلاعیه‌ها به پیام‌رسان‌ها استفاده شود.
-
-نمونه کاربردها:
-
-- ربات اطلاع‌رسانی بله
-- ربات تلگرام
-- سامانه گزارش‌دهی مالی
-- داشبورد تحلیل بنیادی
-- نرم‌افزارهای مدیریت اطلاعات بورسی
-
-اطلاعات ورود، توکن ربات‌ها و کلیدهای خصوصی باید در برنامه اصلی نگهداری شوند و نباید داخل کد کتابخانه یا مخزن عمومی قرار بگیرند.
-
-## اطلاعات فنی پروژه
+## اطلاعات پروژه
 
 | مشخصات | مقدار |
 |---|---|
 | نسخه | `1.9.0` |
-| نام پروژه | Alilnvest-Codal |
-| نام پکیج PyPI | `Alilnvest-Codal` |
+| نام پروژه | `Alilnvest-Codal` |
+| نام پکیج | `Alilnvest-Codal` |
 | نام ماژول پایتون | `alilnvest_codal` |
-| زبان برنامه‌نویسی | Python |
-| حداقل نسخه Python | 3.10 |
-| منبع اطلاعات | سامانه کدال ایران |
-| نوع پروژه | کتابخانه دریافت و پردازش داده |
+| حداقل نسخهٔ Python | `3.10` |
+| منبع داده | سامانهٔ کدال ایران |
 | مجوز | MIT |
-| برند توسعه‌دهنده | Alilnvest |
 
-## لینک‌های رسمی
+## پیوندهای رسمی
 
-- [نصب و دریافت آخرین نسخه از PyPI](https://pypi.org/project/Alilnvest-Codal/)
-- [مشاهده مخزن GitHub و کد منبع](https://github.com/Alilnvest/Alilnvest-Codal)
-- [گزارش مشکلات و پیشنهادها](https://github.com/Alilnvest/Alilnvest-Codal/issues)
-- [حمایت مالی از توسعه پروژه](https://daramet.com/Alilnvest)
-- [کانال رسمی بله](https://ble.ir/Alilnvest)
-- [کانال رسمی تلگرام](https://t.me/Alilnvest)
+- [مخزن GitHub](https://github.com/Alilnvest/Alinvest-Codal)
+- [صفحهٔ PyPI](https://pypi.org/project/Alilnvest-Codal/)
+- [ثبت مشکل یا پیشنهاد](https://github.com/Alilnvest/Alinvest-Codal/issues)
+- [کانال بله](https://ble.ir/Alilnvest)
+- [کانال تلگرام](https://t.me/Alilnvest)
 
-## برند پروژه
+## مشارکت
 
-- نام رسمی کتابخانه: **Alilnvest-Codal**
-- نام برند: **Alilnvest**
-- نام پیشنهادی خروجی گزارش‌ها: **Alilnvest Codal Report**
+برای گزارش اشکال یا پیشنهاد قابلیت، در مخزن GitHub یک Issue ایجاد کنید و نماد، تابع مورد استفاده، نسخهٔ کتابخانه و پیام خطا را در صورت امکان درج کنید. برای تغییرات کد، یک Pull Request با توضیح روشن و تست‌های مرتبط ارسال کنید. از قرار دادن کلیدها، توکن‌ها یا اطلاعات ورود در Issue، کد نمونه یا مخزن عمومی خودداری کنید.
 
-## مشارکت در پروژه
+## منابع الهام و ایده‌پردازی
 
-برای گزارش خطا، پیشنهاد قابلیت جدید یا مشارکت در توسعه پروژه:
+ایده‌پردازی و توسعهٔ قابلیت‌های Alilnvest-Codal با مطالعه و بررسی کتابخانه‌ها، ابزارها و پروژه‌های مرتبط با سامانهٔ کدال انجام شده است. در طراحی این کتابخانه تلاش شده است از تجربه‌ها و راهکارهای موجود الهام گرفته شود و با توسعه و یکپارچه‌سازی قابلیت‌های کاربردی، ابزاری مستقل برای دریافت و پردازش اطلاعات مالی بازار سرمایهٔ ایران ارائه شود.
 
-1. یک Issue در GitHub ایجاد کنید.
-2. مشکل یا پیشنهاد خود را با جزئیات توضیح دهید.
-3. در صورت امکان، نمونه کد و پیام خطا را اضافه کنید.
-4. برای تغییرات بزرگ، ابتدا یک Pull Request ایجاد کنید.
+از همهٔ توسعه‌دهندگان و افرادی که با ساخت و انتشار کتابخانه‌ها و ابزارهای مرتبط با کدال به رشد این حوزه کمک کرده‌اند، سپاسگزاریم.
 
 ## مجوز
 
-این پروژه تحت مجوز MIT منتشر شده است.
-
-برای اطلاع از شرایط دقیق استفاده، بازنشر و تغییرات، فایل [LICENSE](LICENSE) موجود در مخزن را مطالعه کنید.
+این پروژه تحت مجوز MIT منتشر شده است. برای جزئیات، فایل [LICENSE](LICENSE) را در مخزن ببینید.
 
 ## سلب مسئولیت
 
-Alilnvest-Codal ابزاری برای دریافت و پردازش اطلاعات منتشرشده در سامانه کدال است و به‌تنهایی توصیه سرمایه‌گذاری محسوب نمی‌شود.
-
-دقت و دسترس‌پذیری اطلاعات به داده‌های منتشرشده و وضعیت سرویس کدال وابسته است. کاربران باید پیش از استفاده عملیاتی، صحت داده‌ها و محدودیت‌های دسترسی را بررسی کنند.
+Alilnvest-Codal ابزاری برای دریافت و پردازش اطلاعات منتشرشده در کدال است و به‌تنهایی توصیهٔ سرمایه‌گذاری محسوب نمی‌شود. صحت و دسترس‌پذیری داده‌ها به اطلاعیه‌های منتشرشده و وضعیت سرویس کدال وابسته است؛ داده‌های دریافتی را پیش از استفادهٔ عملیاتی بررسی کنید.
 
 ---
 
 <p align="center">
-  <a href="https://github.com/Alilnvest/Alilnvest-Codal">
-    <img src="https://img.shields.io/badge/GitHub-%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D9%87%20%D9%85%D8%AE%D8%B2%D9%86-181717?logo=github&logoColor=white" alt="مشاهده مخزن GitHub">
-  </a>
-  <a href="https://pypi.org/project/Alilnvest-Codal/">
-    <img src="https://img.shields.io/badge/PyPI-%D9%86%D8%B5%D8%A8%20%D9%BE%DA%A9%DB%8C%D8%AC-3775A9?logo=pypi&logoColor=white" alt="نصب از PyPI">
-  </a>
   <a href="https://daramet.com/Alilnvest">
-    <img src="https://img.shields.io/badge/%D8%AD%D9%85%D8%A7%DB%8C%D8%AA%20%D8%A7%D8%B2%20%D8%AA%D9%88%D8%B3%D8%B9%D9%87-Alilnvest-159e89" alt="حمایت از توسعه Alilnvest">
+    <img src="https://img.shields.io/badge/حمایت%20از%20توسعه-Alilnvest-159e89" alt="حمایت از توسعهٔ Alilnvest">
   </a>
-</p>
-
-<p align="center">
-  <a href="https://daramet.com/Alilnvest">
-    <img src="https://raw.githubusercontent.com/Alilnvest/Alilnvest-Codal/main/assets/donation.svg" alt="حمایت از Alilnvest" width="920">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://daramet.com/Alilnvest">https://daramet.com/Alilnvest</a>
-</p>
-
----
-
-<p align="center">
-  <strong>Alilnvest-Codal</strong>
   <br>
-  کتابخانه پایتون برای داده‌های مالی و اطلاعیه‌های کدال ایران
-  <br>
-  منابع الهام و ایده‌پردازی
-
-ایده‌پردازی و توسعه قابلیت‌های Alilnvest-Codal با مطالعه و بررسی کتابخانه‌ها، ابزارها و پروژه‌های مختلف مرتبط با سامانه کدال انجام شده است.
-
-در طراحی این کتابخانه تلاش شده است از ایده‌ها، تجربیات و راهکارهای موجود در سایر کتابخانه‌های کدالی الهام گرفته شود و با توسعه و یکپارچه‌سازی قابلیت‌های کاربردی، ابزار مستقلی برای دریافت، پردازش و تحلیل اطلاعات مالی بازار سرمایه ایران ارائه شود.
-
-از تمامی توسعه‌دهندگان و افرادی که با ساخت و انتشار کتابخانه‌ها و ابزارهای مرتبط با کدال، به رشد این حوزه کمک کرده‌اند، قدردانی می‌کنیم.
-
-با سپاس از جامعه توسعه‌دهندگان کتابخانه‌های کدال.
+  <a href="https://daramet.com/Alilnvest">حمایت مالی از توسعهٔ پروژه</a>
+  <br><br>
+  <strong>Alilnvest-Codal</strong><br>
+  کتابخانهٔ پایتون برای داده‌های مالی و اطلاعیه‌های کدال ایران
 </p>
