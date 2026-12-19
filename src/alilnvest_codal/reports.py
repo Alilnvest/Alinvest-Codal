@@ -356,7 +356,7 @@ def fetch_financial_reports(
       "network"       خطای شبکه؛ گزارشِ قدیمی‌تر دیگر قابل اعتماد نیست
       "no_datasource" بدونِ داده‌ی ساختاریافته (یا علامتِ انبار)
       "rejected"      محتوا با گاردِ fallback نخواند
-    بدونِ این لیست، رد شدن‌ها بی‌صدا بود و یک گزارشِ قدیمی‌تر جای گزارشِ جدید می‌نشست.
+    ردشدنِ اطلاعیه‌ی جدیدتر با NewerReportSkippedWarning هم اعلام می‌شود.
     """
     if max_concurrency > 1 and max_reports is None:
         return fetch_financial_reports_parallel(
@@ -381,6 +381,7 @@ def fetch_financial_reports(
     progress_callback = make_progress(progress, label=f"گزارش {symbol}")
     local_skipped: list[dict[str, Any]] = []
     order = -1  # جایگاهِ اطلاعیه بینِ اطلاعیه‌های صورتِ مالیِ همین جست‌وجو (۰ = جدیدترین)
+    first_returned_order: int | None = None
 
     def _skip(letter: Any, reason: str, detail: str) -> None:
         entry = {"tracing_no": letter.tracing_no, "title": letter.title or "",
@@ -506,8 +507,8 @@ def fetch_financial_reports(
                 sheet_alias=sheet_alias,
             )
         )
-        if len(reports) == 1:
-            _warn_newer_skipped(symbol, [e for e in local_skipped if e["order"] < order], 1)
+        if first_returned_order is None:
+            first_returned_order = order
         if progress_callback and max_reports is not None and len(reports) >= max_reports:
             progress_callback(
                 SearchProgress(
@@ -521,6 +522,9 @@ def fetch_financial_reports(
                     done=True,
                 )
             )
+    if first_returned_order is not None:
+        newer_skipped = [e for e in local_skipped if e["order"] < first_returned_order]
+        _warn_newer_skipped(symbol, newer_skipped, len(reports))
     if not reports and kind_mismatches:
         raise kind_mismatches[0]
     return reports
