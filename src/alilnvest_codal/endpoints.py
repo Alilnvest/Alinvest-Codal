@@ -20,6 +20,9 @@ class CodalEndpoint:
 
 SEARCH = CodalEndpoint("https://search.codal.ir/api/search/v2/q")
 REPORT = CodalEndpoint("https://www.codal.ir")
+COMPANY_LIST = CodalEndpoint("https://search.codal.ir/api/search/v1/companies")
+INDUSTRY_GROUPS = CodalEndpoint("https://search.codal.ir/api/search/v1/IndustryGroup")
+FINANCIAL_YEARS = CodalEndpoint("https://search.codal.ir/api/search/v1/financialYears")
 
 BROWSER_HEADERS = {
     "User-Agent": DEFAULT_USER_AGENT,

@@ -2,7 +2,8 @@ include README.md CHANGELOG.md LICENSE NOTICE.md
 include FUND_SUPPORT_FA.md MIGRATION.md CHANNELS.md
 include INSTALL_SELF_CONTAINED_FA.md TERMUX_INSTALL_FA.md
 include RELEASE_CHECKLIST.md REVIEW_FA.md
-include راهنمای-کامل-Alilnvest-Codal.md
+include RELEASE_NOTES_*.md
+recursive-include scripts *.py
 include demo.py install_termux.sh nemad_example.txt
 recursive-include assets *
 recursive-include tests *.py

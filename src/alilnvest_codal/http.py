@@ -69,13 +69,17 @@ def _env_delay(name: str, default: float) -> float:
 DEFAULT_TIMEOUT = max(0.001, _env_delay("CODAL_TIMEOUT", 30.0))
 TIMEOUT = DEFAULT_TIMEOUT
 
-# کتابخانه به‌صورت پیش‌فرض هیچ مکثی ایجاد نمی‌کند؛ کنترل سرعت، retry و زمان‌بندی
-# عمداً به برنامه‌ی میزبان واگذار شده است. برای اجرای محافظه‌کارانه می‌توان
-# صریحاً safe_mode() یا configure(...) را صدا زد.
-DEFAULT_MIN_DELAY = 0.0
-DEFAULT_MAX_DELAY = 0.0
+# نرخ پیش‌فرض محافظه‌کارانه: شروع هر درخواست شبکه دست‌کم یک ثانیه با درخواست قبلی
+# فاصله دارد. فراخواننده می‌تواند از configure(...) یا متغیرهای محیطی تغییرش دهد؛
+# تنظیمِ صفر برای min_delay و max_delay محدودیت سرعت را صریحاً خاموش می‌کند.
+DEFAULT_MIN_DELAY = 1.0
+DEFAULT_MAX_DELAY = 1.0
 MIN_DELAY = _env_delay("CODAL_MIN_DELAY", DEFAULT_MIN_DELAY)
 MAX_DELAY = max(MIN_DELAY, _env_delay("CODAL_MAX_DELAY", DEFAULT_MAX_DELAY))
+# اگر کاربر فقط سقف را (مثلاً صفر) تعیین کرده باشد، کف پیش‌فرض نباید آن را بی‌اثر کند.
+if os.getenv("CODAL_MAX_DELAY") and not os.getenv("CODAL_MIN_DELAY"):
+    MAX_DELAY = _env_delay("CODAL_MAX_DELAY", DEFAULT_MAX_DELAY)
+    MIN_DELAY = min(MIN_DELAY, MAX_DELAY)
 
 # فاصله‌ی بین دو *نماد*: وقتی جست‌وجو از یک نماد به نمادِ دیگر می‌رود، حداقل این‌قدر از آخرین درخواستِ واقعیِ
 # نمادِ قبلی گذشته باشد (تصادفی بین MIN و MAX). با CODAL_SYMBOL_MIN_DELAY / CODAL_SYMBOL_MAX_DELAY یا
@@ -194,6 +198,13 @@ def _cache_set(key: tuple, resp: requests.Response, *, ttl: float | None = None)
             _cache.popitem(last=False)
 
 
+def discard_cached(url: str, params: dict | None = None, headers: dict | None = None) -> None:
+    """حذف یک پاسخ نامعتبر از کش تا درخواست بعدی دوباره از شبکه گرفته شود."""
+    key = _cache_key(url, params, {**HEADERS, **(headers or {})})
+    with _cache_lock:
+        _cache.pop(key, None)
+
+
 def clear_cache() -> None:
     """پاک‌کردنِ دستیِ کشِ GET."""
     with _cache_lock:
@@ -267,6 +278,11 @@ def configure(
         raise ValueError("timeout باید عددی متناهی و بزرگ‌تر از صفر باشد")
     new_min_delay = MIN_DELAY if min_delay is None else float(min_delay)
     new_max_delay = MAX_DELAY if max_delay is None else float(max_delay)
+    # وقتی فقط یکی از دو مقدار داده شده، دیگری با آن هماهنگ می‌شود.
+    if max_delay is None and min_delay is not None:
+        new_max_delay = max(new_max_delay, new_min_delay)
+    elif min_delay is None and max_delay is not None and new_max_delay >= 0:
+        new_min_delay = min(new_min_delay, new_max_delay)
     if new_min_delay < 0 or new_max_delay < new_min_delay:
         raise ValueError("min_delay و max_delay باید نامنفی باشند و max_delay >= min_delay باشد")
     new_sym_min = SYMBOL_MIN_DELAY if symbol_min_delay is None else float(symbol_min_delay)
@@ -279,9 +295,9 @@ def configure(
         SYMBOL_MIN_DELAY = new_sym_min
     if symbol_max_delay is not None:
         SYMBOL_MAX_DELAY = new_sym_max
-    if min_delay is not None:
+    if min_delay is not None or max_delay is not None:
         MIN_DELAY = new_min_delay
-    if max_delay is not None:
+    if min_delay is not None or max_delay is not None:
         MAX_DELAY = new_max_delay
     if rate_limit_sleep is not None:
         RATE_LIMIT_SLEEP = rate_limit_sleep
@@ -343,6 +359,8 @@ def _open_circuit_breaker() -> None:
     global _circuit_blocked_until
     with _circuit_lock:
         _circuit_blocked_until = time.monotonic() + CIRCUIT_COOLDOWN_SECONDS
+    if CIRCUIT_COOLDOWN_SECONDS <= 0:
+        return
     logger.warning(
         "یک درخواست پس از %s تلاش کامل شکست خورد -- مدارِ قطع‌کننده به‌مدتِ %s باز شد "
         "(درخواست‌های بعدی اول این مدت را صبر می‌کنند).",
@@ -536,6 +554,8 @@ def get(
             f"سرور گفته {_format_duration(retry_after_hint)} صبر کن"
             if retry_after_hint
             else f"حدود {_format_duration(RATE_LIMIT_PENALTY_SECONDS)} صبر کن و دوباره اجرا کن"
+            if RATE_LIMIT_PENALTY_SECONDS > 0
+            else "مدتی صبر کن و دوباره اجرا کن"
         )
         raise RateLimitError(
             f"درخواست پس از {attempts} تلاش شکست خورد: {url} -- آخرین خطا: HTTP 429 "

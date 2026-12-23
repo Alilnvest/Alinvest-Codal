@@ -8,7 +8,7 @@
   <a href="https://pypi.org/project/Alilnvest-Codal/"><img src="https://img.shields.io/pypi/v/Alilnvest-Codal?label=PyPI&color=blue" alt="نسخه در PyPI"></a>
   <a href="https://pypi.org/project/Alilnvest-Codal/"><img src="https://img.shields.io/pypi/pyversions/Alilnvest-Codal" alt="نسخه‌های پشتیبانی‌شده Python"></a>
   <a href="https://github.com/Alilnvest/Alinvest-Codal"><img src="https://img.shields.io/badge/GitHub-Repository-black?logo=github" alt="مخزن GitHub"></a>
-  <img src="https://img.shields.io/badge/Version-1.9.2-green" alt="نسخه 1.9.2">
+  <img src="https://img.shields.io/badge/Version-1.10.0-green" alt="نسخه 1.10.0">
   <img src="https://img.shields.io/badge/Data-Codal-orange" alt="منبع داده: کدال">
   <img src="https://img.shields.io/badge/License-MIT-lightgrey" alt="مجوز MIT">
 </p>
@@ -24,6 +24,7 @@
 ## قابلیت‌ها
 
 - جست‌وجوی اطلاعیه‌ها بر اساس نماد و بازهٔ زمانی شمسی
+- یافتن مستقیم گزارش سالانه با نماد و تاریخ دقیق پایان سال مالی
 - دریافت صورت سود و زیان، ترازنامه و صورت جریان وجوه نقد
 - دریافت صورت تغییرات حقوق مالکانه و صورت سود و زیان جامع
 - دریافت گزارش فعالیت ماهانه و جدول‌های آن
@@ -49,6 +50,32 @@ python -m pip install --upgrade Alilnvest-Codal
 python -m pip install "Alilnvest-Codal[async]"
 ```
 
+### افزونهٔ اختیاری MCP
+
+برای اتصال ابزارهای فقط‌خواندنی کدال به برنامه‌های سازگار با MCP، افزونه را جداگانه نصب کنید. نصب معمول کتابخانه همچنان بدون وابستگی MCP انجام می‌شود و Python 3.10 به بالا پشتیبانی می‌شود:
+
+```bash
+python -m pip install "Alilnvest-Codal[mcp]"
+alilnvest-codal-mcp
+```
+
+سرور به‌صورت محلی و از طریق `stdio` اجرا می‌شود و به‌طور پیش‌فرض هیچ پورت شبکه‌ای باز نمی‌کند. ابزارهای `find_companies`، `financial_years`، `search_notices`، `annual_report`، `financial_statement` و `monthly_activity` مستقیماً APIهای عمومی همین کتابخانه را فراخوانی می‌کنند؛ هیچ ابزار تغییردهندهٔ داده‌ای ارائه نمی‌شود. تعداد نتایج و ردیف‌ها محدود است تا پاسخ برای مدل قابل‌کنترل بماند؛ جست‌وجوی اطلاعیه حداکثر ۲۵ نتیجه، دریافت صورت مالی حداکثر ۵ گزارش، و جدول‌ها حداکثر ۱۰۰ ردیف دارند. اگر پاسخ از ۳۰٬۰۰۰ نویسه بیشتر شود، ردیف‌ها کوتاه می‌شوند و `truncated` برابر `true` است. دادهٔ خام کامل Codal به پاسخ MCP افزوده نمی‌شود.
+
+نمونهٔ پیکربندی برای کلاینت MCP محلی:
+
+```json
+{
+  "mcpServers": {
+    "alilnvest-codal": {
+      "command": "alilnvest-codal-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+در صورت اجرا بدون نصب extra، پیام راهنما برای نصب `Alilnvest-Codal[mcp]` نمایش داده می‌شود. برای نصب از سورس نیز می‌توان از `python -m pip install -e ".[mcp]"` استفاده کرد.
+
 ### نصب از سورس و اجرای تست‌ها
 
 ```bash
@@ -62,6 +89,13 @@ python -m pytest -q
 
 ```bash
 python -m pip install -e ".[async,test]"
+```
+
+برای آزمون زنده روی کدال (نیازمند اینترنت)، از پوشهٔ سورس اجرا کنید. اسکریپت دوم به `.[mcp]` نیاز دارد، اما به سرویس هوش مصنوعی یا کلید API نیاز ندارد:
+
+```bash
+python scripts/live_smoke.py فولاد
+python scripts/mcp_smoke.py فولاد
 ```
 
 ## شروع سریع
@@ -165,6 +199,40 @@ letters = cp.search_letters(
 for letter in letters:
     print(letter.tracing_no, letter.title, letter.publish_date_time)
 ```
+
+### پیدا کردن شرکت و پایان سال مالی
+
+برای پیدا کردن نماد دقیق از روی بخشی از نام یا نماد، از `find_companies` استفاده کنید. تطبیق دقیق در اولویت است، سپس پیشوند نماد و بخشی از نام؛ شرکت‌های پذیرفته‌شده در هر رتبه زودتر نمایش داده می‌شوند.
+
+```python
+companies = cp.find_companies("فولاد", limit=5)
+for company in companies:
+    print(company.symbol, company.name, company.market, company.industry)
+
+# None همهٔ نتایج منطبق را برمی‌گرداند.
+all_matches = cp.find_companies("فولاد", limit=None)
+```
+
+هر نتیجه از نوع `Company` است و فیلدهای `symbol`، `name`، `market`، `company_type`، `industry` و `reporting_type` را دارد؛ کدهای خام کدال و دیکشنری اصلی پاسخ نیز برای پردازش‌های تخصصی در دسترس‌اند.
+
+برای مشاهدهٔ تاریخ‌های پایان سال مالی که کدال برای یک نماد می‌شناسد و دریافت صورت مالی سالانهٔ متناظر:
+
+```python
+year_ends = cp.financial_years("فولاد")
+print(year_ends)  # نمونه: ['1405/12/29', '1404/12/29']
+
+annual = cp.find_annual_report("فولاد", "1404/12/29")
+if annual is not None:
+    print(annual.tracing_no, annual.period_end, annual.title)
+    print(annual.row_code_df)
+
+# انتخاب صریح صورت تلفیقی و وضعیت حسابرسی؛ شرکت‌های فرعی به‌طور پیش‌فرض وارد نمی‌شوند.
+consolidated_annual = cp.find_annual_report(
+    "فولاد", "1404/12/29", consolidated=True, audited=True,
+)
+```
+
+`find_annual_report` فقط اطلاعیه‌های صورت مالی با طول دورهٔ ۱۲ماهه را جست‌وجو می‌کند و تاریخ پایان گزارش ساختاریافته را با `year_end` دقیقاً تطبیق می‌دهد؛ گزارش سالانهٔ هم‌دوره اما با تاریخ یا شرکت متفاوت برگردانده نمی‌شود. نتیجه یک `FinancialReport` است؛ اگر گزارش منطبق پیدا نشود، `None` برمی‌گردد. با `consolidated=True` یا `False` می‌توان نوع تلفیقی را صریح انتخاب کرد؛ مقدار پیش‌فرض هر دو نوع را می‌پذیرد و `include_subsidiaries=False` مانع ورود اطلاعیه‌های ناشران فرعی می‌شود. `audited` نیز اختیاری است. اطلاعات مرجع شرکت و صنعت با cache مشترک کتابخانه نگهداری می‌شوند؛ نرخ شبکه از سیاست پیش‌فرض و قابل‌تنظیم کتابخانه پیروی می‌کند و خطاهای HTTP، از جمله 429، از لایهٔ شبکه به فراخواننده منتقل می‌شوند.
 
 ## گزارش فعالیت ماهانه
 
@@ -375,7 +443,15 @@ report.to_json("income.json")
 
 ## زمان‌بندی درخواست‌ها
 
-کتابخانه به‌صورت پیش‌فرض بین درخواست‌ها مکث یا سقف نرخ اعمال نمی‌کند و retry خودکار خاموش است. زمان‌بندی، وقفه‌ها و سیاست تلاش مجدد را برنامهٔ فراخواننده تعیین می‌کند. اگر کدال پاسخ محدودیت نرخ (`429`) بدهد، `RateLimitError` به فراخواننده تحویل داده می‌شود تا ربات خودش دربارهٔ زمان انتظار و ادامهٔ کار تصمیم بگیرد.
+کتابخانه به‌صورت پیش‌فرض شروع درخواست‌های شبکه را با حداقل فاصلهٔ ۱ ثانیه انجام می‌دهد (حداکثر حدود ۱ درخواست در ثانیه). این مقدار برای جلوگیری از burstهای ناخواسته، از جمله در فراخوانی‌های هم‌زمان، اعمال می‌شود؛ پاسخ‌های cache‌شده درخواست شبکه محسوب نمی‌شوند. retry خودکار به‌صورت پیش‌فرض خاموش است. اگر کدال پاسخ محدودیت نرخ (`429`) بدهد، `RateLimitError` به فراخواننده تحویل داده می‌شود تا برنامه دربارهٔ انتظار و ادامه تصمیم بگیرد.
+
+برای تغییر نرخ، از `configure` یا متغیرهای محیطی استفاده کنید. برای نمونه، تأخیر پیش‌فرض را خاموش کنید:
+
+```python
+cp.configure(min_delay=0, max_delay=0)
+```
+
+یا در محیط، `CODAL_MIN_DELAY` و `CODAL_MAX_DELAY` را تنظیم کنید. `safe_mode()` همچنان پروفایل محافظه‌کارانه‌تری با فاصلهٔ بیشتر است؛ `fast_mode()` نیز پروفایل سریع‌ترِ اختیاری است.
 
 timeout هر درخواست را هم از برنامهٔ خودتان تنظیم کنید:
 
@@ -464,7 +540,7 @@ asyncio.run(main())
 
 | مشخصات | مقدار |
 |---|---|
-| نسخه | `1.9.2` |
+| نسخه | `1.10.0` |
 | نام پروژه | `Alilnvest-Codal` |
 | نام پکیج | `Alilnvest-Codal` |
 | نام ماژول پایتون | `alilnvest_codal` |
@@ -486,7 +562,7 @@ asyncio.run(main())
 
 ## مجوز
 
-این پروژه تحت مجوز MIT منتشر شده است. برای جزئیات، فایل [LICENSE](LICENSE) را در مخزن ببینید.
+این پروژه تحت مجوز MIT منتشر شده است. برای جزئیات، فایل [LICENSE](https://github.com/Alilnvest/Alinvest-Codal/blob/main/LICENSE) را در مخزن ببینید.
 
 ## سلب مسئولیت
 

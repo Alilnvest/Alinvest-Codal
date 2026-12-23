@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "Alilnvest-Codal"
-version = "1.9.2"
+version = "1.10.0"
 description = "Alilnvest-Codal — a resilient, typed Python client for Iranian Codal disclosures"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -37,6 +37,10 @@ dependencies = [
 async = ["httpx>=0.27"]
 quality = ["ruff>=0.6", "mypy>=1.11", "httpx>=0.27"]
 test = ["pytest>=8"]
+mcp = ["mcp>=1.28.1,<2"]
+
+[project.scripts]
+alilnvest-codal-mcp = "alilnvest_codal.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

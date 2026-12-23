@@ -31,7 +31,7 @@ from .http import reset_circuit_breaker, configure, clear_cache, safe_mode, fast
 from .letter_codes import LETTER_CODES, describe_letter_code
 from .utils import validate_jdate
 from .progress import ConsoleProgress, SearchProgress
-from .models import Letter, DataSourceResult, FinancialReport, PortfolioReport, ReportQuality, SubsidiaryCompany, BoardMember, FinancialSnapshot
+from .models import Letter, Company, DataSourceResult, FinancialReport, PortfolioReport, ReportQuality, SubsidiaryCompany, BoardMember, FinancialSnapshot
 from .search import search_letters, get_letter, latest_letter
 from .datasource import get_datasource, get_datasource_result, fetch_report_html
 from .sheets import SheetOption, SheetContent, parse_sheet_menu, list_sheets, read_sheet
@@ -100,6 +100,7 @@ __all__ = [
     "SearchProgress",
     "ConsoleProgress",
     "Letter",
+    "Company",
     "DataSourceResult",
     "FinancialReport",
     "PortfolioReport",
@@ -180,6 +181,7 @@ from .monthly import (
     list_monthly_letters, find_monthly_letter, latest_monthly_letter,
     get_monthly_activity, get_monthly_production_sales, get_monthly_materials,
 )
+from .discovery import find_companies, financial_years, find_annual_report
 
 # New names are aliases at the package boundary; the legacy names above retain
 # their richer optional arguments and historical report types.
@@ -190,6 +192,7 @@ __all__ += [
     "SQLiteStore", "StoredDatasource",
     "list_monthly_letters", "find_monthly_letter", "latest_monthly_letter",
     "get_monthly_activity", "get_monthly_production_sales", "get_monthly_materials",
+    "find_companies", "financial_years", "find_annual_report",
 ]
 # The stable 1.0 API must win at the package boundary.  The underlying legacy
 # implementation is still available as reports.income_statement and retains

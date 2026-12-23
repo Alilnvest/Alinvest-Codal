@@ -71,6 +71,23 @@ class Letter:
         )
 
 
+@dataclass(frozen=True)
+class Company:
+    """Normalized company metadata returned by ``find_companies``."""
+
+    symbol: str
+    name: str
+    market: str | None = None
+    company_type: str | None = None
+    industry: str | None = None
+    reporting_type: str | None = None
+    market_code: int | None = None
+    company_type_code: int | None = None
+    industry_code: int | None = None
+    reporting_type_code: int | None = None
+    raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+
+
 @dataclass
 class DataSourceResult:
     """نتیجه‌ی مستقل یک نامه؛ خطای یک گزارش کل batch را متوقف نمی‌کند."""

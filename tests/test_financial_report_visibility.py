@@ -66,7 +66,8 @@ def test_newer_skipped_report_emits_structured_warning(
 ) -> None:
     newer = _letter(200, "صورت‌های مالی میان‌دوره‌ای جدید")
     older = _letter(100, "صورت‌های مالی سالانهٔ قبلی")
-    monkeypatch.setattr(reports, "search_letters", lambda *args, **kwargs: iter([newer, older]))
+    oldest = _letter(50, "صورت‌های مالی سالانهٔ قدیمی‌تر")
+    monkeypatch.setattr(reports, "search_letters", lambda *args, **kwargs: iter([newer, older, oldest]))
 
     def get_datasource(letter: Letter, **kwargs):
         if letter.tracing_no == newer.tracing_no:
@@ -83,11 +84,11 @@ def test_newer_skipped_report_emits_structured_warning(
             "نماد", progress=False, max_concurrency=max_concurrency, skipped=skipped,
         )
 
-    assert [report.tracing_no for report in result] == [older.tracing_no]
+    assert [report.tracing_no for report in result] == [older.tracing_no, oldest.tracing_no]
     assert len(recorded) == 1
     warning = recorded[0].message
     assert warning.symbol == "نماد"
-    assert warning.returned == 1
+    assert warning.returned == 2
     assert warning.skipped[0]["tracing_no"] == newer.tracing_no
     assert warning.skipped[0]["reason"] == reason
     assert skipped[0]["tracing_no"] == newer.tracing_no

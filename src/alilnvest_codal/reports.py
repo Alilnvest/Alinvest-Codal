@@ -32,7 +32,7 @@ from .search import (
     LETTER_TYPE_PORTFOLIO_POSITION,
     search_letters,
 )
-from .utils import extract_period_end, get_ci, is_consolidated_title, normalize_alias, normalize_fa
+from .utils import _DIGIT_MAP, extract_period_end, get_ci, is_consolidated_title, normalize_alias, normalize_fa, validate_jdate
 
 logger = logging.getLogger("alilnvest_codal.reports")
 
@@ -326,7 +326,10 @@ def fetch_financial_reports(
     statement_kind: str | None = None,
     from_date: str | None = None,
     to_date: str | None = None,
+    period_months: int | None = None,
+    period_end: str | None = None,
     audited: bool | None = None,
+    consolidated: bool | None = None,
     include_subsidiaries: bool = False,
     max_reports: int | None = None,
     progress: bool | ProgressCallback | None = True,
@@ -346,6 +349,11 @@ def fetch_financial_reports(
     include_subsidiaries: اگر True باشد، اطلاعیه‌های شرکت‌های فرعی هم جست‌وجو
     می‌شوند؛ هر گزارش جداگانه برمی‌گردد و با گزارش شرکت اصلی ادغام نمی‌شود.
 
+    period_months: فیلتر طول دوره‌ی گزارش (۱ تا ۱۲ ماه)؛ None یعنی هر دوره.
+    period_end: اگر داده شود، فقط گزارشی برمی‌گردد که periodEndToDate آن دقیقاً
+    با تاریخ شمسی معتبرشده برابر باشد.
+    consolidated: اگر True/False باشد، فقط اطلاعیه‌های تلفیقی/غیرتلفیقی را می‌گیرد.
+
     max_reports: اگه بدی (مثلاً ۱)، فقط همین‌تعداد گزارشِ *موفق* رو می‌گیره و
     بقیه‌ی اطلاعیه‌هایِ تاریخی رو اصلاً درخواست نمی‌زنه -- برایِ کارِ اکتشافی/
     تستِ یه sheet_idِ جدید (که نیازی به کلِ تاریخچه نیست) خیلی به‌صرفه‌تره؛
@@ -358,7 +366,13 @@ def fetch_financial_reports(
       "rejected"      محتوا با گاردِ fallback نخواند
     ردشدنِ اطلاعیه‌ی جدیدتر با NewerReportSkippedWarning هم اعلام می‌شود.
     """
-    if max_concurrency > 1 and max_reports is None:
+    if (
+        max_concurrency > 1
+        and max_reports is None
+        and period_months is None
+        and period_end is None
+        and consolidated is None
+    ):
         return fetch_financial_reports_parallel(
             symbol,
             sheet_id=sheet_id,
@@ -390,13 +404,21 @@ def fetch_financial_reports(
         if skipped is not None:
             skipped.append(entry)
 
+    if period_months is not None and (
+        not isinstance(period_months, int) or isinstance(period_months, bool) or not 1 <= period_months <= 12
+    ):
+        raise ValueError("period_months باید عدد صحیحی بین 1 و 12 باشد یا None")
+    normalized_period_end = validate_jdate(period_end, param_name="period_end") if period_end is not None else None
+
     for letter in search_letters(
         symbol,
         from_date=from_date,
         to_date=to_date,
         category=CATEGORY_ANNUAL_FINANCIAL_STATEMENTS,
         letter_type=LETTER_TYPE_INTERIM_FINANCIAL_STATEMENTS,
+        length=period_months if period_months is not None else -1,
         audited=audited,
+        consolidated=consolidated,
         childs=include_subsidiaries,
         progress=progress_callback,
         client=client,
@@ -406,6 +428,9 @@ def fetch_financial_reports(
         if max_reports is not None and len(reports) >= max_reports:
             break
         if not looks_like_financial_report(letter.title):
+            continue
+        title_period_end = extract_period_end(letter.title)
+        if normalized_period_end is not None and title_period_end and title_period_end != normalized_period_end:
             continue
         order += 1
 
@@ -460,6 +485,14 @@ def fetch_financial_reports(
             )
 
         cells = _extract_all_cells(ds)
+        datasource_period_end = get_ci(ds, "periodEndToDate")
+        if isinstance(datasource_period_end, str):
+            try:
+                datasource_period_end = validate_jdate(datasource_period_end.translate(_DIGIT_MAP))
+            except ValueError:
+                pass  # قالب ناشناخته بدون تغییر می‌ماند
+        if normalized_period_end is not None and datasource_period_end != normalized_period_end:
+            continue
 
         try:
             actual_statement_kind = _validate_statement_kind(ds, resolved_sheet_id, statement_kind, letter)
@@ -497,7 +530,7 @@ def fetch_financial_reports(
                 publish_date_time=letter.publish_date_time,
                 is_audited=get_ci(ds, "isAudited"),
                 is_consolidated=is_consolidated_title(title),
-                period_end_to_date=get_ci(ds, "periodEndToDate"),
+                period_end_to_date=datasource_period_end,
                 year_end_to_date=get_ci(ds, "yearEndToDate"),
                 row_code_df=row_df,
                 raw=ds,
